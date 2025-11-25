@@ -1,0 +1,74 @@
+{
+  "name": "baidu-skin",
+  "displayName": "百度皮",
+  "description": "",
+  "version": "0.0.52",
+  "engines": {
+    "vscode": "^1.98.0"
+  },
+  "publisher": "lixuewen",
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "baidu-skin.gotoStyle",
+        "title": "跳转到Style文件"
+      },
+      {
+        "command": "baidu-skin.updateTotal",
+        "title": "更新统计"
+      },
+      {
+        "command": "baidu-skin.genTil",
+        "title": "生成切片样式"
+      },
+      {
+        "command": "baidu-skin.resetOrder",
+        "title": "重新排序"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "baidu-skin.gotoStyle",
+          "group": "bdSkin"
+        },
+        {
+          "command": "baidu-skin.updateTotal",
+          "group": "bdSkin",
+          "when": "resourceExtname =~ /\\.cnd|\\.ini|\\.css$/"
+        },
+        {
+          "command": "baidu-skin.genTil",
+          "group": "bdSkin",
+          "when": "resourceExtname =~ /\\.css$/"
+        },
+        {
+          "command": "baidu-skin.resetOrder",
+          "group": "bdSkin",
+          "when": "resourceExtname =~ /\\.cnd|\\.ini|\\.css$/"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "pretest": "npm run lint",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.98.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "20.x",
+    "eslint": "^9.21.0",
+    "@vscode/test-cli": "^0.0.10",
+    "@vscode/test-electron": "^2.4.1"
+  },
+  "dependencies": {
+    "js-ini": "^1.6.0"
+  }
+}
